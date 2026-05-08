@@ -24,12 +24,13 @@ app.get("/", (req, res) => {
 app.get("/api/health", async (req, res) => {
   try {
     await sequelize.authenticate();
-    res.json({ status: "healthy", database: "connected" });
+    res.json({ status: "healthy", database: "connected", dbUrl: process.env.DATABASE_URL });
   } catch (error) {
     res.status(500).json({
       status: "unhealthy",
       database: "disconnected",
       error: error.message,
+      dbUrl: process.env.DATABASE_URL
     });
   }
 });

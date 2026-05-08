@@ -31,7 +31,7 @@ const createChild = async (req, res) => {
   }
 };
 
-const { Child } = require("../../../models");
+
 
 const updateChild = async (req, res) => {
   try {
@@ -82,6 +82,9 @@ const updateChild = async (req, res) => {
       personality_traits: personalityTraits,
       avatar_url: avatarUrl,
     });
+
+
+
 
     return res.status(200).json({
       success: true,
